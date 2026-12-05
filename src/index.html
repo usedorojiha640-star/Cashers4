@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),
+          dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PVKDQ5WH');
+  </script>
+  <!-- End Google Tag Manager -->
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081923">
@@ -12,6 +27,17 @@
   <title>bitrush — USDT и наличные</title>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-PVKDQ5WH"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden">
+    </iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <header id="top" class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="bitrush, в начало"><i aria-hidden="true"></i> bitrush<span></span></a>
@@ -216,67 +242,35 @@
     <div class="dialog-actions">
       <button class="button subtle" id="copy">Скопировать текст</button>
       <a class="button dark telegram" href="https://t.me/+w_MjmNjDOFEwOWY8">Открыть Telegram ↗</a>
-
     </div>
-
   </dialog>
-
-
 
   <dialog id="statusDialog" aria-labelledby="statusTitle">
-
     <button class="dismiss" aria-label="Закрыть" type="button">×</button>
-
     <h2 id="statusTitle">Статус заявки</h2>
-
     <p id="statusMessage" role="status"></p>
-
     <p id="statusQuote" class="dialog-total"></p>
-
     <p id="statusOffer"></p>
-
     <div class="dialog-actions">
-
       <button id="statusRefresh" class="button subtle">Обновить статус</button>
-
       <a id="statusReview" class="button primary" hidden>Оставить отзыв ↗</a>
-
     </div>
-
   </dialog>
-
-
 
   <dialog id="reviewDialog" aria-labelledby="reviewTitle">
-
     <button class="dismiss" aria-label="Закрыть" type="button">×</button>
-
     <h2 id="reviewTitle">Ваш отзыв</h2>
-
     <form id="reviewForm">
-
       <label>Имя для публикации<input name="name" required maxlength="60" autocomplete="nickname"></label>
-
       <div class="form-grid">
-
         <label>Город<input name="city" maxlength="60"></label>
-
         <label>Направление<select name="side"><option value="sell">Продажа USDT</option><option value="buy">Покупка USDT</option></select></label>
-
       </div>
-
       <label>Оценка<select name="stars"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3">3 — нормально</option><option value="2">2 — плохо</option><option value="1">1 — очень плохо</option></select></label>
-
       <label>Комментарий<textarea name="body" required minlength="8" maxlength="1000" rows="4"></textarea></label>
-
       <button class="button primary full">Отправить на модерацию</button>
-
       <p id="reviewMessage" role="status"></p>
-
     </form>
-
   </dialog>
-
 </body>
-
 </html>
