@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081923">
+  <meta name="description" content="Рассчитайте покупку или продажу USDT за наличные доллары, евро, злотые и юани. Согласуйте обмен с менеджером CASHERS.">
+  <link rel="canonical" href="https://cashers/">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="ui.mjs"></script>
+  <title>CASHERS — USDT и наличные</title>
+</head>
+<body>
+  <header id="top" class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="CASHERS, в начало"><i aria-hidden="true"></i> CASHERS<span></span></a>
+      <nav aria-label="Разделы сайта">
+        <a href="#calc">Калькулятор</a>
+        <a href="#geo">Города</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#questions">Вопросы</a>
+      </nav>
+      <a class="button outline telegram" href="https://letsmon.xyz/l8ltlricdpng">Telegram <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>USDT <span>↔</span><br> наличные</h1>
+          <p>Рассчитайте сумму в удобной валюте и договоритесь о встрече с менеджером.</p>
+        </div>
+
+        <section class="calculator" id="calc" aria-labelledby="calcTitle">
+          <div class="calc-top">
+            <h2 id="calcTitle">Рассчитать обмен</h2>
+            <span class="quote-kind">Предварительно</span>
+          </div>
+          <div class="segments" role="group" aria-label="Направление">
+            <button type="button" data-side="sell" aria-pressed="true">Продать USDT <small>+2,5%</small></button>
+            <button type="button" data-side="buy" aria-pressed="false">Купить USDT <small>−3%</small></button>
+          </div>
+
+          <div class="amounts">
+            <div class="amount" id="sendField">
+              <label for="send">Отдаёте <span class="input-origin">Ввод</span></label>
+              <div><input id="send" type="text" inputmode="decimal" value="1 000" maxlength="20" autocomplete="off" aria-describedby="note"><strong id="from">USDT</strong></div>
+            </div>
+            <button type="button" id="swap" aria-label="Сменить направление обмена" title="Сменить направление обмена">⇅</button>
+            <div class="amount" id="receiveField">
+              <label for="receive">Получаете <span class="input-origin">Ввод</span></label>
+              <div><input id="receive" type="text" inputmode="decimal" maxlength="20" autocomplete="off" aria-describedby="note"><strong id="to">USD</strong></div>
+            </div>
+          </div>
+
+          <div class="cash-row">
+            <span id="cashLabel">Валюта наличных</span>
+            <div class="choices" role="group" aria-labelledby="cashLabel">
+              <button type="button" data-cash="USD" aria-label="Доллары США, USD">USD</button>
+              <button type="button" data-cash="PLN" aria-label="Польские злотые, PLN">PLN</button>
+              <button type="button" data-cash="EUR" aria-label="Евро, EUR">EUR</button>
+              <button type="button" data-cash="CNY" aria-label="Китайские юани, CNY">CNY</button>
+            </div>
+          </div>
+
+          <div class="quick" role="group" aria-label="Быстрые суммы">
+            <button type="button" data-value="1000">1 000</button>
+            <button type="button" data-value="5000">5 000</button>
+            <button type="button" data-value="10000">10 000</button>
+          </div>
+          <details class="breakdown" id="breakdown">
+            <summary><span>Как посчитано</span><span id="spread"></span></summary>
+            <dl class="breakdown-list">
+              <div><dt>Базовый курс</dt><dd id="baseRate"></dd></div>
+              <div><dt>Сумма до поправки</dt><dd id="base"></dd></div>
+              <div><dt id="adjustLabel">Поправка</dt><dd id="adjust"></dd></div>
+              <div><dt>Итого к получению</dt><dd id="result"></dd></div>
+            </dl>
+          </details>
+          <p class="note" id="note" role="status">Введите сумму в любое поле.</p>
+          <div class="calc-actions">
+            <button class="button primary" id="request">Обсудить обмен <span aria-hidden="true">↗</span></button>
+            <button class="button subtle" id="save">Сравнить</button>
+          </div>
+          <a class="calc-city" href="#geo" id="selectedCity">Указать город встречи ↓</a>
+          <p id="saveMsg" class="feedback" role="status" hidden></p>
+        </section>
+
+        <section class="map-area" id="geo" aria-labelledby="mapTitle">
+          <div class="map-tools">
+            <h2 id="mapTitle">Город встречи</h2>
+            <button type="button" class="map-control" id="revealMap" aria-controls="mapVisual">Показать глобус</button>
+          </div>
+          <div class="map-visual" id="mapVisual">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <canvas id="earth" tabindex="0" aria-label="Вращающийся глобус. Стрелки меняют ракурс. Города также доступны в списке ниже."></canvas>
+            <div class="map-controls" role="group" aria-label="Управление глобусом">
+              <button type="button" id="motion" class="map-control" title="Автовращение">Пауза</button>
+              <button type="button" id="zoomOut" class="map-control icon" aria-label="Уменьшить глобус">−</button>
+              <button type="button" id="zoomIn" class="map-control icon" aria-label="Увеличить глобус">+</button>
+              <button type="button" id="resetMap" class="map-control icon" aria-label="Вернуть исходный ракурс">⟲</button>
+            </div>
+          </div>
+          <form id="cityForm" class="city-form">
+            <label class="sr-only" for="city">Введите город встречи</label>
+            <input id="city" type="search" maxlength="60" placeholder="Варшава или Warszawa" autocomplete="off">
+            <button class="button outline" type="submit">Выбрать</button>
+          </form>
+          <div class="cities" id="cityList" aria-label="Города расчёта"></div>
+          <div id="cityCard" class="city-card" hidden>
+            <div><strong id="placeName"></strong><p id="placeHint"></p><div id="cityCurrencies" class="cities" aria-label="Валюты выбранного города" hidden></div></div>
+            <a href="#reviews" id="cityReviews">Отзывы ↓</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="comparison wrap" id="comparison" hidden aria-labelledby="compareTitle">
+      <div class="section-head"><h2 id="compareTitle">Сравнение расчётов</h2><button class="button outline" id="clear">Очистить</button></div>
+      <div id="saved" class="compare-grid"></div>
+    </section>
+
+    <section class="section light steps">
+      <div class="wrap section-grid">
+        <div><h2 id="stepsTitle">Как проходит продажа</h2><p class="section-intro" id="stepsIntro">От USDT до наличных.</p></div>
+        <ol id="steps"></ol>
+      </div>
+    </section>
+
+    <section class="wrap section reviews" id="reviews">
+      <div class="section-head"><h2>Отзывы об обменах</h2><button class="button outline" id="reviewOpen">Оставить отзыв <span aria-hidden="true">↗</span></button></div>
+      <div class="filters" id="reviewFilters" hidden>
+        <select id="reviewSide" aria-label="Направление обмена в отзыве">
+          <option value="">Все направления</option><option value="sell">Продажа USDT</option><option value="buy">Покупка USDT</option>
+        </select>
+        <input id="reviewCity" type="search" aria-label="Фильтр по городу" placeholder="Все города">
+        <select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option></select>
+        <button id="reviewReset" class="button subtle">Сбросить</button>
+      </div>
+      <p class="section-intro" id="reviewStats" role="status">Загружаем отзывы…</p>
+      <div id="reviewList" class="review-grid"></div>
+      <button class="button outline" id="more" hidden>Показать ещё</button>
+    </section>
+
+    <section class="section examples">
+      <div class="wrap section-grid">
+        <div><h2>Примеры<br> расчёта</h2><p class="section-intro">Откройте пример и подставьте свою сумму.</p></div>
+        <div class="example-list">
+          <button data-example="sell,USD,send,1000"><span>Продать <strong>1 000 USDT</strong></span><span aria-hidden="true">↗</span></button>
+          <button data-example="sell,PLN,receive,10000"><span>Получить <strong>10 000 PLN</strong></span><span aria-hidden="true">↗</span></button>
+          <button data-example="buy,EUR,send,5000"><span>Отдать <strong>5 000 EUR</strong></span><span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section activity" id="activity" hidden>
+      <div class="section-head">
+        <div><h2>Завершённые обмены</h2><p class="section-intro" id="activityStats"></p></div>
+        <div class="activity-filters"><select id="activitySide" aria-label="Направление завершённых обменов">
+          <option value="">Все направления</option><option value="sell">Продажа</option><option value="buy">Покупка</option>
+        </select>
+        <select id="activityCash" aria-label="Валюта завершённых обменов">
+          <option value="">Все валюты</option><option>USD</option><option>PLN</option><option>EUR</option><option>CNY</option>
+        </select></div>
+      </div>
+      <div id="feed"></div>
+    </section>
+
+    <section class="section light" id="questions">
+      <div class="wrap section-grid">
+        <h2>Перед встречей</h2>
+        <div class="faq">
+          <details open><summary>Когда фиксируется курс?</summary><p>Калькулятор показывает ориентировочную сумму. Менеджер подтвердит итоговый курс и условия встречи.</p></details>
+          <details><summary>Как выбрать сеть USDT?</summary><p>В заявке можно указать предпочтительную сеть: TRC-20, ERC-20, BEP-20 или Polygon. Доступную сеть и реквизиты подтвердит менеджер.</p></details>
+          <details><summary>Какие лимиты и нужна ли проверка?</summary><p>Условия зависят от суммы и направления. Уточните их у менеджера до встречи.</p></details>
+          <details><summary>Можно ли указать другой город?</summary><p>Введите город в поле поиска и нажмите «Выбрать». Менеджер уточнит доступность обмена.</p></details>
+          <details><summary>Где посмотреть условия по моей заявке?</summary><p>Сохраните ссылку после создания заявки. По этой ссылке появятся условия, которые внесёт менеджер.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap section-head">
+        <div><p id="closingTotal" class="closing-total"></p><h2>Готовы обсудить обмен?</h2></div>
+        <button class="button dark" id="lastRequest">Открыть расчёт ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="brand" href="#top"><i aria-hidden="true"></i> CASHERS<span></span></a>
+    <a class="button outline telegram" href="https://letsmon.xyz/l8ltlricdpng">Написать в Telegram ↗</a>
+  </footer>
+
+  <button type="button" id="mobileTotal" class="button primary mobile-total" hidden></button>
+
+  <dialog id="orderDialog" aria-labelledby="orderTitle">
+    <button class="dismiss" aria-label="Закрыть" type="button">×</button>
+    <h2 id="orderTitle">Ваш расчёт</h2>
+    <p class="dialog-total" id="summary"></p>
+    <div class="form-grid">
+      <label>Город встречи<input id="orderCity" maxlength="60"></label>
+      <label>Предпочтительная сеть
+        <select id="network">
+          <option value="">Уточнить</option><option>TRC-20</option><option>ERC-20</option><option>BEP-20</option><option>Polygon</option>
+        </select>
+      </label>
+    </div>
+    <button class="button primary full" id="create">Создать заявку</button>
+    <p role="status" id="orderMessage"></p>
+    <a class="status-link" id="statusLink" hidden>Открыть условия и статус заявки ↗</a>
+    <label class="message-label">Сообщение менеджеру<textarea id="message" readonly rows="4"></textarea></label>
+    <div class="dialog-actions">
+      <button class="button subtle" id="copy">Скопировать текст</button>
+      <a class="button dark telegram" href="https://letsmon.xyz/l8ltlricdpng">Открыть Telegram ↗</a>
+    </div>
+  </dialog>
+
+  <dialog id="statusDialog" aria-labelledby="statusTitle">
+    <button class="dismiss" aria-label="Закрыть" type="button">×</button>
+    <h2 id="statusTitle">Статус заявки</h2>
+    <p id="statusMessage" role="status"></p>
+    <p id="statusQuote" class="dialog-total"></p>
+    <p id="statusOffer"></p>
+    <div class="dialog-actions">
+      <button id="statusRefresh" class="button subtle">Обновить статус</button>
+      <a id="statusReview" class="button primary" hidden>Оставить отзыв ↗</a>
+    </div>
+  </dialog>
+
+  <dialog id="reviewDialog" aria-labelledby="reviewTitle">
+    <button class="dismiss" aria-label="Закрыть" type="button">×</button>
+    <h2 id="reviewTitle">Ваш отзыв</h2>
+    <form id="reviewForm">
+      <label>Имя для публикации<input name="name" required maxlength="60" autocomplete="nickname"></label>
+      <div class="form-grid">
+        <label>Город<input name="city" maxlength="60"></label>
+        <label>Направление<select name="side"><option value="sell">Продажа USDT</option><option value="buy">Покупка USDT</option></select></label>
+      </div>
+      <label>Оценка<select name="stars"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3">3 — нормально</option><option value="2">2 — плохо</option><option value="1">1 — очень плохо</option></select></label>
+      <label>Комментарий<textarea name="body" required minlength="8" maxlength="1000" rows="4"></textarea></label>
+      <button class="button primary full">Отправить на модерацию</button>
+      <p id="reviewMessage" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

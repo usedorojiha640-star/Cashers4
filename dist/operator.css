@@ -1,0 +1,27 @@
+.panel { max-width: 1030px; padding-block: 35px 75px; }
+.panel h1 { font-size: clamp(36px, 6vw, 70px); letter-spacing: -.075em; }
+.login, .toolbar, .operator-tabs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.login { margin: 20px 0; }
+.login input, .panel-search input { background: var(--night-2); color: white; border: 1px solid #76929c; border-radius: 8px; padding: 11px; max-width: 100%; }
+.toolbar { margin: 20px 0; justify-content: space-between; }
+.operator-tabs button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+.panel-search { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 15px; }
+#panelNotice { color: var(--accent); margin: 9px 0; }
+#lists { display: grid; gap: 10px; }
+.record { background: var(--paper); color: var(--ink); color-scheme: light; padding: clamp(15px, 3vw, 24px); border-radius: 11px; }
+.record h3 { font-size: 19px; letter-spacing: -.02em; }
+.record p { margin: 5px 0 11px; white-space: pre-line; overflow-wrap: anywhere; }
+.record small { color: var(--muted); }
+.record label { display: grid; gap: 5px; font-size: 14px; font-weight: 650; margin: 8px 0; min-width: 0; }
+.record input:not([type=checkbox]), .record select, .record textarea { width: 100%; background: white; color: var(--ink); border: 1px solid #aebfb7; border-radius: 7px; padding: 9px; }
+.record textarea { resize: vertical; }
+.record .check { display: flex; align-items: center; gap: 8px; }
+.record .record-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.record .button { min-height: 38px; }
+.record .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 11px; }
+.record .links a { color: #155e4b; }
+.record .form-grid { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 20px; }
+.counts div { background: var(--night-2); border: 1px solid var(--dark-line); border-radius: 9px; padding: 14px; }
+.counts strong { display: block; color: var(--accent); font-size: 30px; }
+.counts span { font-size: 14px; color: var(--on-dark); }

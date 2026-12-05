@@ -1,0 +1,1 @@
+{"name":"cashers-eu","version":"2.0.0","private":true,"scripts":{"dev":"node dev.mjs","build":"node build.mjs","test":"node --test"},"engines":{"node":">=22.13"}}

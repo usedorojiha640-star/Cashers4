@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Кабинет CASHERS</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="operator.css">
+  <script type="module" src="operator.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner"><a class="brand" href="/"><i aria-hidden="true"></i> CASHERS<span>.EU</span></a><a href="/" class="button outline">К лендингу ↗</a></div>
+  </header>
+  <main class="wrap panel">
+    <h1>Кабинет оператора</h1>
+    <form id="loginForm" class="login">
+      <label for="key">Ключ оператора</label>
+      <input id="key" type="password" required autocomplete="off">
+      <button class="button primary">Открыть кабинет</button>
+    </form>
+    <div id="operator" hidden>
+      <div id="counts" class="counts" aria-label="Сводка"></div>
+      <div class="toolbar">
+        <div class="operator-tabs" role="group" aria-label="Разделы кабинета">
+          <button class="button outline" data-tab="orders" aria-pressed="true">Заявки</button>
+          <button class="button outline" data-tab="reviews" aria-pressed="false">Отзывы</button>
+          <button class="button outline" data-tab="cities" aria-pressed="false">Города</button>
+        </div>
+        <div class="operator-tabs">
+          <button class="button outline" id="reload">Обновить</button>
+          <button class="button outline" id="logout">Выйти</button>
+        </div>
+      </div>
+      <div id="searchBox" class="panel-search">
+        <label for="search">Поиск по номеру или городу</label>
+        <input id="search" type="search" placeholder="Например, CA-…">
+      </div>
+    </div>
+    <p id="panelNotice" role="status"></p>
+    <div id="lists"></div>
+  </main>
+</body>
+</html>
