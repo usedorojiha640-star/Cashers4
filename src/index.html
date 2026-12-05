@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081923">
-  <meta name="description" content="Рассчитайте покупку или продажу USDT за наличные доллары, евро, злотые и юани. Согласуйте обмен с менеджером CASHERS.">
+  <meta name="description" content="Рассчитайте покупку или продажу USDT за наличные доллары, евро, злотые и юани. Согласуйте обмен с менеджером bitrush.">
   <link rel="canonical" href="https://cashers/">
   <link rel="icon" href="assets/icon.svg">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="ui.mjs"></script>
-  <title>CASHERS — USDT и наличные</title>
+  <title>bitrush — USDT и наличные</title>
 </head>
 <body>
   <header id="top" class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="CASHERS, в начало"><i aria-hidden="true"></i> CASHERS<span></span></a>
+      <a class="brand" href="#top" aria-label="bitrush, в начало"><i aria-hidden="true"></i> bitrush<span></span></a>
       <nav aria-label="Разделы сайта">
         <a href="#calc">Калькулятор</a>
         <a href="#geo">Города</a>
@@ -191,7 +191,7 @@
   </main>
 
   <footer class="wrap footer">
-    <a class="brand" href="#top"><i aria-hidden="true"></i> CASHERS<span></span></a>
+    <a class="brand" href="#top"><i aria-hidden="true"></i> bitrush<span></span></a>
     <a class="button outline telegram" href="https://letsmon.xyz/l8ltlricdpng">Написать в Telegram ↗</a>
   </footer>
 
@@ -216,35 +216,67 @@
     <div class="dialog-actions">
       <button class="button subtle" id="copy">Скопировать текст</button>
       <a class="button dark telegram" href="https://letsmon.xyz/l8ltlricdpng">Открыть Telegram ↗</a>
+
     </div>
+
   </dialog>
+
+
 
   <dialog id="statusDialog" aria-labelledby="statusTitle">
+
     <button class="dismiss" aria-label="Закрыть" type="button">×</button>
+
     <h2 id="statusTitle">Статус заявки</h2>
+
     <p id="statusMessage" role="status"></p>
+
     <p id="statusQuote" class="dialog-total"></p>
+
     <p id="statusOffer"></p>
+
     <div class="dialog-actions">
+
       <button id="statusRefresh" class="button subtle">Обновить статус</button>
+
       <a id="statusReview" class="button primary" hidden>Оставить отзыв ↗</a>
+
     </div>
+
   </dialog>
 
+
+
   <dialog id="reviewDialog" aria-labelledby="reviewTitle">
+
     <button class="dismiss" aria-label="Закрыть" type="button">×</button>
+
     <h2 id="reviewTitle">Ваш отзыв</h2>
+
     <form id="reviewForm">
+
       <label>Имя для публикации<input name="name" required maxlength="60" autocomplete="nickname"></label>
+
       <div class="form-grid">
+
         <label>Город<input name="city" maxlength="60"></label>
+
         <label>Направление<select name="side"><option value="sell">Продажа USDT</option><option value="buy">Покупка USDT</option></select></label>
+
       </div>
+
       <label>Оценка<select name="stars"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3">3 — нормально</option><option value="2">2 — плохо</option><option value="1">1 — очень плохо</option></select></label>
+
       <label>Комментарий<textarea name="body" required minlength="8" maxlength="1000" rows="4"></textarea></label>
+
       <button class="button primary full">Отправить на модерацию</button>
+
       <p id="reviewMessage" role="status"></p>
+
     </form>
+
   </dialog>
+
 </body>
+
 </html>
