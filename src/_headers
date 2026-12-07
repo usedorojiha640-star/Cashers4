@@ -2,7 +2,7 @@
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-x1/T5Sa4sawLOskYFpxqc+fdsjUPaZErF2qWRgaalXs=' https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://www.google.com; style-src 'self' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://www.googleadservices.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://ssl.gstatic.com https://www.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://www.googleadservices.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://ad.doubleclick.net; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
 
 /operator
   Cache-Control: no-store
